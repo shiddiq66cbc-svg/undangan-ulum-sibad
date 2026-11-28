@@ -4,12 +4,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Undangan Pernikahan — M. Saiful Ulum &amp; Siti Badriah</title>
+  <title>Walimatul 'Urs — M. Saiful Ulum &amp; Siti Badriah</title>
 
-  <!-- Fonts -->
+  <!-- Fonts: Amiri, Cinzel Decorative, Cormorant Garamond, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Josefin+Sans:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Bootstrap 5, Font Awesome, AOS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -18,23 +18,39 @@
 
   <style>
     :root {
-      --bg-light-main: #f8f9fa;
-      --bg-white-main: #ffffff;
-      --text-main: #212529;
-      --overlay-bg: rgba(255, 255, 255, 0.85);
-      --wave-fill: #ffffff;
-      --accent-gold: #b58938;
-      --accent-emerald: #164232;
+      --bg-canvas: #efe9dc;
+      --bg-section-alt: #e4ece6;
+      --bg-card: #fdfaf2;
+      --bg-card-tint: #f4efe3;
+      --text-primary: #132a21;
+      --text-secondary: #4e6359;
+      --emerald-deep: #0f3d2e;
+      --emerald-mid: #1d5c46;
+      --emerald-soft: rgba(15, 61, 46, 0.09);
+      --gold-main: #b68938;
+      --gold-bright: #f2d594;
+      --gold-soft: rgba(182, 137, 56, 0.16);
+      --border-ornament: rgba(182, 137, 56, 0.36);
+      --wave-color: #fdfaf2;
+      --pattern-opacity: 0.24;
     }
 
     [data-bs-theme="dark"] {
-      --bg-light-main: #181a1b;
-      --bg-white-main: #212529;
-      --text-main: #f8f9fa;
-      --overlay-bg: rgba(33, 37, 41, 0.82);
-      --wave-fill: #212529;
-      --accent-gold: #e0b96b;
-      --accent-emerald: #2d6a4f;
+      --bg-canvas: #0b1a14;
+      --bg-section-alt: #10241c;
+      --bg-card: #142c22;
+      --bg-card-tint: #19362a;
+      --text-primary: #f5f0e4;
+      --text-secondary: #b7c9c0;
+      --emerald-deep: #8ad1b2;
+      --emerald-mid: #2b7559;
+      --emerald-soft: rgba(138, 209, 178, 0.12);
+      --gold-main: #e3b966;
+      --gold-bright: #fce5b2;
+      --gold-soft: rgba(227, 185, 102, 0.16);
+      --border-ornament: rgba(227, 185, 102, 0.34);
+      --wave-color: #142c22;
+      --pattern-opacity: 0.16;
     }
 
     html {
@@ -42,14 +58,40 @@
     }
 
     body {
-      font-family: "Josefin Sans", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-light-main);
-      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
       overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(182, 137, 56, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(29, 92, 70, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(182, 137, 56, 0.18), transparent 52%);
+    }
+
+    /* Pola Geometris Islami di Latar Belakang */
+    .islamic-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--pattern-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23b68938' stroke-width='0.85'%3E%3Cpolygon points='48,5 61,23 83,19 77,41 91,48 77,55 83,77 61,73 48,91 35,73 13,77 19,55 5,48 19,41 13,19 35,23'/%3E%3Ccircle cx='48' cy='48' r='17'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+      animation: patternShift 52s linear infinite;
+    }
+
+    @keyframes patternShift {
+      from { background-position: 0 0; }
+      to { background-position: 192px 192px; }
     }
 
     .font-esthetic {
-      font-family: "Sacramento", cursive;
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
+
+    .font-royal {
+      font-family: "Cinzel Decorative", Georgia, serif;
     }
 
     .font-arabic {
@@ -57,65 +99,75 @@
     }
 
     .bg-light-dark {
-      background-color: var(--bg-light-main);
+      background-color: var(--bg-section-alt);
     }
 
     .bg-white-black {
-      background-color: var(--bg-white-main);
+      background-color: var(--bg-card);
     }
 
     .bg-theme-auto {
-      background-color: var(--bg-white-main);
+      background-color: var(--bg-card-tint);
+      border: 1px solid var(--border-ornament);
     }
 
     .bg-overlay-auto {
-      background-color: var(--overlay-bg);
-      backdrop-filter: blur(6px);
+      background: linear-gradient(145deg, rgba(15, 61, 46, 0.92), rgba(29, 92, 70, 0.88));
+      color: #fdf8ec;
+      backdrop-filter: blur(8px);
     }
 
     .btn-outline-auto {
-      border: 1px solid var(--text-main);
-      color: var(--text-main);
-      background: transparent;
+      border: 1.5px solid var(--gold-main);
+      color: var(--text-primary);
+      background: var(--gold-soft);
+      font-weight: 600;
       transition: all 0.25s ease;
     }
 
     .btn-outline-auto:hover {
-      background-color: var(--text-main);
-      color: var(--bg-white-main);
+      background: linear-gradient(135deg, #c99a46, #9d7126);
+      border-color: transparent;
+      color: #10241c;
     }
 
     .color-theme-svg {
-      color: var(--wave-fill);
+      color: var(--wave-color);
       display: block;
       width: 100%;
       height: auto;
       margin-bottom: -1px;
     }
 
-    /* Avatar & Cover Circle */
+    /* Bingkai Foto & Emblem */
     .img-center-crop {
-      width: 11.5rem;
-      height: 11.5rem;
+      width: 12rem;
+      height: 12rem;
       object-fit: cover;
       border-radius: 50%;
+      position: relative;
     }
 
-    /* Desktop Left Panel Slideshow */
+    .frame-ring {
+      box-shadow:
+        0 0 0 4px var(--bg-card),
+        0 0 0 6.5px var(--gold-main),
+        0 16px 32px rgba(15, 61, 46, 0.22);
+    }
+
+    /* Desktop Left Panel */
     .desktop-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transition: opacity 1.5s ease-in-out;
-      background-size: cover;
-      background-position: center;
+      transition: opacity 1.6s ease-in-out;
     }
 
     .desktop-slide.active {
-      opacity: 0.28;
+      opacity: 1;
     }
 
-    /* Scroll Mouse Indicator */
+    /* Scroll Wheel */
     .mouse-animation {
       width: 1.5rem;
       height: 2.6rem;
@@ -133,14 +185,15 @@
       100% { transform: translateY(0.85rem); opacity: 0; }
     }
 
-    /* Floating Heart Animation */
+    /* Floating Ornament Animation */
     .animate-love {
-      animation: floatHeart 3.2s ease-in-out infinite;
+      animation: floatStar 3.4s ease-in-out infinite;
+      color: var(--gold-main);
     }
 
-    @keyframes floatHeart {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.1); }
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-7px) rotate(8deg) scale(1.12); }
     }
 
     /* Music Spin */
@@ -162,6 +215,10 @@
       position: fixed;
       inset: 0;
       z-index: 1060;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(242, 213, 148, 0.22), transparent 55%),
+        linear-gradient(160deg, #092118 0%, #0f3d2e 55%, #194d3b 100%);
+      color: #fdf8ec;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
     }
 
@@ -171,25 +228,49 @@
       pointer-events: none;
     }
 
+    .welcome-arch {
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 22px 26px;
+      border-radius: 210px 210px 28px 28px;
+      background: rgba(253, 248, 236, 0.06);
+      border: 1.5px solid rgba(242, 213, 148, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .btn-gold-open {
+      background: linear-gradient(135deg, #f5dca2 0%, #c89b48 55%, #9d7126 100%);
+      color: #0d241b;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-gold-open:hover {
+      transform: translateY(-2px) scale(1.02);
+      color: #0d241b;
+    }
+
     /* Bottom Navbar */
     #navbar-menu {
-      background-color: var(--bg-white-main);
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-card-tint));
+      border-top: 1.5px solid var(--border-ornament) !important;
       z-index: 1020;
     }
 
     #navbar-menu .nav-link {
-      color: var(--text-main);
-      opacity: 0.75;
+      color: var(--text-primary);
+      opacity: 0.78;
       padding: 0.45rem 0.2rem;
     }
 
     #navbar-menu .nav-link.active,
     #navbar-menu .nav-link:hover {
       opacity: 1;
-      color: var(--accent-gold);
+      color: var(--gold-main);
     }
 
-    /* Comment Like Animation */
     .comment-card {
       cursor: pointer;
       user-select: none;
@@ -204,23 +285,26 @@
 
 <body>
 
+  <!-- Latar Pola Geometris Islami -->
+  <div class="islamic-pattern" aria-hidden="true"></div>
+
   <!-- Root Invitation -->
-  <div class="row m-0 p-0" id="root">
+  <div class="row m-0 p-0 position-relative" style="z-index: 1;" id="root">
 
     <!-- Desktop Left Sticky Mode -->
-    <div class="sticky-top vh-100 d-none d-sm-block col-sm-5 col-md-6 col-lg-7 col-xl-8 col-xxl-9 overflow-hidden m-0 p-0 border-end">
-      <div class="position-relative bg-white-black d-flex justify-content-center align-items-center vh-100">
-        <div class="position-absolute w-100 h-100" style="background: radial-gradient(circle at 30% 25%, rgba(181,137,56,0.18), transparent 55%), radial-gradient(circle at 75% 75%, rgba(22,66,50,0.16), transparent 60%);">
-          <div class="desktop-slide active" style="background-image: radial-gradient(circle at center, rgba(181,137,56,0.35), transparent 70%);"></div>
-          <div class="desktop-slide" style="background-image: radial-gradient(circle at 60% 40%, rgba(22,66,50,0.35), transparent 70%);"></div>
+    <div class="sticky-top vh-100 d-none d-sm-block col-sm-5 col-md-6 col-lg-7 col-xl-8 col-xxl-9 overflow-hidden m-0 p-0 border-end" style="border-color: var(--border-ornament) !important;">
+      <div class="position-relative d-flex justify-content-center align-items-center vh-100" style="background: linear-gradient(145deg, #0d2b20, #164635, #1f5c46);">
+        <div class="position-absolute w-100 h-100">
+          <div class="desktop-slide active" style="background: radial-gradient(circle at 25% 25%, rgba(242, 213, 148, 0.24), transparent 55%), radial-gradient(circle at 80% 75%, rgba(138, 209, 178, 0.2), transparent 55%);"></div>
+          <div class="desktop-slide" style="background: radial-gradient(circle at 75% 25%, rgba(242, 213, 148, 0.22), transparent 55%), radial-gradient(circle at 25% 80%, rgba(182, 137, 56, 0.22), transparent 55%);"></div>
         </div>
 
-        <div class="text-center p-5 bg-overlay-auto rounded-5 shadow border position-relative" style="max-width: 440px;">
-          <div class="font-arabic fs-3 mb-2" style="color: var(--accent-gold);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-          <p class="text-uppercase small fw-bold mb-2" style="letter-spacing: 0.2em;">Walimatul 'Urs</p>
-          <h2 class="font-esthetic my-3" style="font-size: 3.1rem;">Ulum &amp; Sibad</h2>
-          <p class="m-0 fw-semibold">Kamis, 01 Rajab 1448 H</p>
-          <p class="m-0 small text-secondary">10 Desember 2026 &bull; Cinagara, Malangbong, Garut</p>
+        <div class="text-center p-5 bg-overlay-auto rounded-5 shadow-lg border position-relative" style="max-width: 440px; border-color: rgba(242,213,148,0.4) !important;">
+          <div class="font-arabic fs-2 mb-2" style="color: var(--gold-bright);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+          <p class="text-uppercase small fw-bold mb-2" style="letter-spacing: 0.22em; color: var(--gold-bright);">Walimatul 'Urs</p>
+          <h2 class="font-royal my-3" style="font-size: 2.1rem; color: #ffffff;">Ulum &amp; Sibad</h2>
+          <p class="m-0 fw-semibold" style="color: var(--gold-bright);">Kamis, 01 Rajab 1448 H</p>
+          <p class="m-0 small mt-1" style="color: rgba(253,248,236,0.85);">10 Desember 2026 &bull; Cinagara, Malangbong, Garut</p>
         </div>
       </div>
     </div>
@@ -232,28 +316,30 @@
         <!-- Home -->
         <section id="home" class="bg-light-dark position-relative overflow-hidden p-0 m-0">
           <div class="position-relative text-center px-3">
-            <h1 class="font-esthetic pt-5 pb-3 fw-medium" style="font-size: 2.5rem;">Undangan Pernikahan</h1>
+            <h1 class="font-esthetic fw-bold pt-5 pb-2 m-0" style="font-size: 2.65rem; color: var(--emerald-deep);">Undangan Pernikahan</h1>
 
-            <!-- Ilustrasi Emblem Islami Pengantin -->
-            <div class="img-center-crop border border-3 border-light shadow my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(145deg, #164232, #235c47);">
-              <svg viewBox="0 0 120 120" width="128" height="128" fill="none" aria-hidden="true">
-                <circle cx="60" cy="60" r="52" stroke="#e8cb8e" stroke-width="1.5" stroke-dasharray="4 3" />
-                <path d="M60 16 L69 36 L91 36 L73 49 L80 70 L60 57 L40 70 L47 49 L29 36 L51 36 Z" stroke="#e8cb8e" stroke-width="1.3" fill="rgba(232,203,142,0.12)" />
-                <text x="60" y="92" text-anchor="middle" fill="#f7e7c1" font-family="Georgia, serif" font-size="16" font-weight="bold">U &amp; S</text>
+            <!-- Ilustrasi Kubah & Bintang Islami -->
+            <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0d2b20, #1a543f);">
+              <svg viewBox="0 0 140 140" width="142" height="142" fill="none" aria-hidden="true">
+                <circle cx="70" cy="70" r="62" stroke="#f2d594" stroke-width="1.3" stroke-dasharray="4 3" />
+                <path d="M32 94 V64 C32 41 48 26 70 26 C92 26 108 41 108 64 V94 Z" stroke="#f2d594" stroke-width="1.6" fill="rgba(242,213,148,0.12)" />
+                <path d="M70 14 L73 21 L80 21 L74.5 25 L76.5 32 L70 28 L63.5 32 L65.5 25 L60 21 L67 21 Z" fill="#f2d594" />
+                <text x="70" y="68" text-anchor="middle" fill="#fdf8ec" font-family="Georgia, serif" font-size="18" font-weight="bold">U &amp; S</text>
+                <text x="70" y="85" text-anchor="middle" fill="#f2d594" font-family="sans-serif" font-size="8.5" letter-spacing="1.5">1448 H</text>
               </svg>
             </div>
 
-            <h2 class="font-esthetic my-3" style="font-size: 2.75rem;">Ulum &amp; Sibad</h2>
-            <p class="mb-1 fw-semibold" style="font-size: 1.05rem;">Kamis, 10 Desember 2026</p>
-            <p class="mb-3 small text-secondary">01 Rajab 1448 H</p>
+            <h2 class="font-royal my-2" style="font-size: 1.85rem; color: var(--emerald-deep);">Ulum &amp; Sibad</h2>
+            <p class="mb-1 fw-bold" style="font-size: 1.05rem;">Kamis, 10 Desember 2026</p>
+            <p class="mb-3 small fw-semibold" style="color: var(--gold-main);">01 Rajab 1448 H</p>
 
             <button type="button" id="btnSaveGoogleCal" class="btn btn-outline-auto btn-sm shadow rounded-pill px-3 py-1" style="font-size: 0.825rem;">
-              <i class="fa-solid fa-calendar-check me-2"></i>Save Google Calendar
+              <i class="fa-solid fa-calendar-check me-2" style="color: var(--gold-main);"></i>Save Google Calendar
             </button>
 
             <div class="d-flex justify-content-center align-items-center mt-4 mb-2">
-              <div class="mouse-animation border border-secondary border-2 rounded-5 px-2 py-1 opacity-50">
-                <div class="scroll-animation rounded-4 bg-secondary"></div>
+              <div class="mouse-animation border border-2 rounded-5 px-2 py-1 opacity-75" style="border-color: var(--gold-main) !important;">
+                <div class="scroll-animation rounded-4" style="background-color: var(--gold-main);"></div>
               </div>
             </div>
 
@@ -270,8 +356,8 @@
 
         <!-- Bride & Groom -->
         <section class="bg-white-black text-center px-3" id="bride">
-          <h2 class="font-arabic pt-3 pb-2 m-0" style="font-size: 2rem; color: var(--accent-gold);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</h2>
-          <h2 class="font-esthetic py-2 m-0" style="font-size: 2.25rem;">Assalamualaikum Warahmatullahi Wabarakatuh</h2>
+          <h2 class="font-arabic pt-3 pb-1 m-0" style="font-size: 2.1rem; color: var(--gold-main);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</h2>
+          <h2 class="font-esthetic fw-bold py-2 m-0" style="font-size: 2.15rem; color: var(--emerald-deep);">Assalamualaikum Warahmatullahi Wabarakatuh</h2>
           <p class="pb-4 px-2 m-0" style="font-size: 0.95rem;">
             Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk berkenan menghadiri acara pernikahan putra-putri kami:
           </p>
@@ -279,44 +365,48 @@
           <div class="overflow-x-hidden pb-4">
             <!-- Mempelai Pria -->
             <div class="position-relative">
-              <div class="position-absolute" style="top: 0%; right: 5%;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" class="opacity-50 animate-love" viewBox="0 0 16 16">
-                  <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15" />
-                </svg>
+              <div class="position-absolute" style="top: 0%; right: 6%;">
+                <i class="fa-solid fa-star-and-crescent fa-xl animate-love"></i>
               </div>
 
               <div data-aos="fade-right" data-aos-duration="1200" class="pb-1">
-                <div class="img-center-crop border border-3 border-light shadow my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(145deg, #1b4332, #2d6a4f); color: #f5e6c4;">
-                  <i class="fa-solid fa-user-tie fa-4x"></i>
+                <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0d2b20, #1f5c46); color: #f2d594;">
+                  <svg viewBox="0 0 120 120" width="116" height="116" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="40" r="18" stroke="#f2d594" stroke-width="2.2" fill="rgba(242,213,148,0.14)" />
+                    <path d="M28 96 C28 73 42 62 60 62 C78 62 92 73 92 96" stroke="#f2d594" stroke-width="2.2" fill="rgba(242,213,148,0.12)" />
+                    <path d="M44 26 Q60 15 76 26" stroke="#fdf8ec" stroke-width="2" stroke-linecap="round" />
+                  </svg>
                 </div>
-                <h2 class="font-esthetic m-0" style="font-size: 2.35rem;">M. Saiful Ulum</h2>
-                <p class="small fw-semibold mb-2" style="color: var(--accent-gold);">(Eful / Ulum)</p>
+                <h2 class="font-esthetic fw-bold m-0" style="font-size: 2.35rem; color: var(--emerald-deep);">M. Saiful Ulum</h2>
+                <p class="small fw-bold mb-2" style="color: var(--gold-main);">(Eful / Ulum)</p>
                 <p class="mt-2 mb-1 fw-bold" style="font-size: 1.05rem;">Putra ke-lima</p>
                 <p class="mb-0" style="font-size: 0.95rem;">Bapak Haedi</p>
-                <p class="mb-0" style="font-size: 0.95rem;">dan</p>
+                <p class="mb-0 small text-secondary">dan</p>
                 <p class="mb-0" style="font-size: 0.95rem;">Ibu E. Kuraesin</p>
               </div>
             </div>
 
-            <h2 class="font-esthetic my-3" style="font-size: 4rem; color: var(--accent-gold);">&amp;</h2>
+            <h2 class="font-esthetic fw-bold my-3" style="font-size: 4rem; color: var(--gold-main);">&amp;</h2>
 
             <!-- Mempelai Wanita -->
             <div class="position-relative">
-              <div class="position-absolute" style="top: 0%; left: 5%;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" class="opacity-50 animate-love" viewBox="0 0 16 16">
-                  <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15" />
-                </svg>
+              <div class="position-absolute" style="top: 0%; left: 6%;">
+                <i class="fa-solid fa-moon fa-xl animate-love"></i>
               </div>
 
               <div data-aos="fade-left" data-aos-duration="1200" class="pb-1">
-                <div class="img-center-crop border border-3 border-light shadow my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(145deg, #8c6239, #b58938); color: #fffaf0;">
-                  <i class="fa-solid fa-crown fa-4x"></i>
+                <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #5e3e12, #a8792c); color: #fdf8ec;">
+                  <svg viewBox="0 0 120 120" width="116" height="116" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="41" r="18" stroke="#fdf8ec" stroke-width="2.2" fill="rgba(253,248,236,0.14)" />
+                    <path d="M27 96 C27 72 41 62 60 62 C79 62 93 72 93 96" stroke="#fdf8ec" stroke-width="2.2" fill="rgba(253,248,236,0.12)" />
+                    <path d="M40 44 C40 22 80 22 80 44" stroke="#f2d594" stroke-width="2" />
+                  </svg>
                 </div>
-                <h2 class="font-esthetic m-0" style="font-size: 2.35rem;">Siti Badriah</h2>
-                <p class="small fw-semibold mb-2" style="color: var(--accent-gold);">(Sibad)</p>
+                <h2 class="font-esthetic fw-bold m-0" style="font-size: 2.35rem; color: var(--emerald-deep);">Siti Badriah</h2>
+                <p class="small fw-bold mb-2" style="color: var(--gold-main);">(Sibad)</p>
                 <p class="mt-2 mb-1 fw-bold" style="font-size: 1.05rem;">Putri ke-enam</p>
                 <p class="mb-0" style="font-size: 0.95rem;">Bapak K.H. Abdul Mu'in (Alm.)</p>
-                <p class="mb-0" style="font-size: 0.95rem;">dan</p>
+                <p class="mb-0 small text-secondary">dan</p>
                 <p class="mb-0" style="font-size: 0.95rem;">Ibu Hj. Eti Rohaeti</p>
               </div>
             </div>
@@ -333,20 +423,20 @@
         <!-- Firman Allah SWT -->
         <section class="bg-light-dark pt-3 pb-4 px-3">
           <div class="container text-center">
-            <h2 class="font-esthetic pt-2 pb-1 m-0" style="font-size: 2.2rem;">Allah Subhanahu Wa Ta'ala berfirman</h2>
+            <h2 class="font-esthetic fw-bold pt-2 pb-1 m-0" style="font-size: 2.25rem; color: var(--emerald-deep);">Allah Subhanahu Wa Ta'ala berfirman</h2>
 
-            <div class="bg-theme-auto mt-4 p-3 shadow rounded-4" data-aos="fade-down" data-aos-duration="1200">
+            <div class="bg-theme-auto mt-4 p-3 shadow-sm rounded-4" data-aos="fade-down" data-aos-duration="1200">
               <p class="p-1 mb-2" style="font-size: 0.95rem;">
                 Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat (kebesaran Allah).
               </p>
-              <p class="m-0 p-0 fw-semibold" style="font-size: 0.9rem; color: var(--accent-gold);">QS. Adh-Dhariyat: 49</p>
+              <p class="m-0 p-0 fw-bold" style="font-size: 0.9rem; color: var(--gold-main);">QS. Adh-Dhariyat: 49</p>
             </div>
 
-            <div class="bg-theme-auto mt-3 p-3 shadow rounded-4" data-aos="fade-down" data-aos-duration="1200">
+            <div class="bg-theme-auto mt-3 p-3 shadow-sm rounded-4" data-aos="fade-down" data-aos-duration="1200">
               <p class="p-1 mb-2" style="font-size: 0.95rem;">
                 Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.
               </p>
-              <p class="m-0 p-0 fw-semibold" style="font-size: 0.9rem; color: var(--accent-gold);">QS. Ar-Rum: 21</p>
+              <p class="m-0 p-0 fw-bold" style="font-size: 0.9rem; color: var(--gold-main);">QS. Ar-Rum: 21</p>
             </div>
           </div>
         </section>
@@ -361,21 +451,21 @@
         <!-- Wedding Date -->
         <section class="bg-white-black pb-4 px-3" id="wedding-date">
           <div class="container text-center">
-            <h2 class="font-esthetic py-3 m-0" style="font-size: 2.4rem;">Momen Bahagia</h2>
+            <h2 class="font-esthetic fw-bold py-3 m-0" style="font-size: 2.45rem; color: var(--emerald-deep);">Momen Bahagia</h2>
 
-            <div class="border rounded-pill shadow py-2 px-3 mt-2 mb-4">
+            <div class="rounded-pill shadow-sm py-2 px-3 mt-2 mb-4" style="background: var(--bg-card-tint); border: 1.5px solid var(--border-ornament);">
               <div class="row justify-content-center g-0">
                 <div class="col-3 p-1">
-                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem;" id="day">00</p><small class="ms-1 d-inline">Hari</small>
+                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem; color: var(--emerald-deep);" id="day">00</p><small class="ms-1 d-inline">Hari</small>
                 </div>
                 <div class="col-3 p-1">
-                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem;" id="hour">00</p><small class="ms-1 d-inline">Jam</small>
+                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem; color: var(--emerald-deep);" id="hour">00</p><small class="ms-1 d-inline">Jam</small>
                 </div>
                 <div class="col-3 p-1">
-                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem;" id="minute">00</p><small class="ms-1 d-inline">Menit</small>
+                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem; color: var(--emerald-deep);" id="minute">00</p><small class="ms-1 d-inline">Menit</small>
                 </div>
                 <div class="col-3 p-1">
-                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem;" id="second">00</p><small class="ms-1 d-inline">Detik</small>
+                  <p class="d-inline m-0 fw-bold" style="font-size: 1.2rem; color: var(--emerald-deep);" id="second">00</p><small class="ms-1 d-inline">Detik</small>
                 </div>
               </div>
             </div>
@@ -383,23 +473,27 @@
             <p class="py-2 m-0" style="font-size: 0.95rem;">
               Dengan memohon rahmat dan ridho Allah Subhanahu Wa Ta'ala, insyaAllah kami akan menyelenggarakan acara pada:
             </p>
-            <p class="fw-bold mb-3" style="color: var(--accent-gold);">Kamis, 01 Rajab 1448 H / 10 Desember 2026</p>
+            <p class="fw-bold mb-3" style="color: var(--gold-main);">Kamis, 01 Rajab 1448 H / 10 Desember 2026</p>
 
             <div class="overflow-x-hidden">
-              <div class="py-2" data-aos="fade-right" data-aos-duration="1200">
-                <h3 class="font-esthetic m-0 py-1" style="font-size: 2.2rem;">Akad Nikah</h3>
+              <div class="py-2 bg-theme-auto rounded-4 my-2 px-3" data-aos="fade-right" data-aos-duration="1200">
+                <h3 class="font-esthetic fw-bold m-0 py-1" style="font-size: 2.2rem; color: var(--emerald-deep);">
+                  <i class="fa-solid fa-mosque fa-xs me-2" style="color: var(--gold-main);"></i>Akad Nikah
+                </h3>
                 <p class="mb-0" style="font-size: 0.95rem;">Pukul 08.00 WIB – Selesai</p>
               </div>
 
-              <div class="py-2" data-aos="fade-left" data-aos-duration="1200">
-                <h3 class="font-esthetic m-0 py-1" style="font-size: 2.2rem;">Resepsi</h3>
+              <div class="py-2 bg-theme-auto rounded-4 my-2 px-3" data-aos="fade-left" data-aos-duration="1200">
+                <h3 class="font-esthetic fw-bold m-0 py-1" style="font-size: 2.2rem; color: var(--emerald-deep);">
+                  <i class="fa-solid fa-sparkles fa-xs me-2" style="color: var(--gold-main);"></i>Resepsi
+                </h3>
                 <p class="mb-0" style="font-size: 0.95rem;">Pukul 08.00 WIB – Selesai</p>
               </div>
             </div>
 
             <div class="py-3" data-aos="fade-down" data-aos-duration="1200">
-              <a href="https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Roudlatul+Mubtadiin+Cinagara+Malangbong+Garut" target="_blank" rel="noopener" class="btn btn-outline-auto btn-sm rounded-pill shadow mb-2 px-3">
-                <i class="fa-solid fa-map-location-dot me-2"></i>Lihat Google Maps
+              <a href="https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Roudlatul+Mubtadiin+Cinagara+Malangbong+Garut" target="_blank" rel="noopener" class="btn btn-outline-auto btn-sm rounded-pill shadow-sm mb-2 px-3">
+                <i class="fa-solid fa-map-location-dot me-2" style="color: var(--gold-main);"></i>Lihat Google Maps
               </a>
               <small class="d-block my-2 px-2">
                 <strong>Komplek Pondok Pesantren Roudlatul Mubtadiin</strong><br />
@@ -412,7 +506,7 @@
         <!-- Wave Separator -->
         <div class="svg-wrapper bg-light-dark">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" class="color-theme-svg">
-            <path fill="currentColor" fill-opacity="1" d="M0,96L30,106.7C60,117,120,139,180,154.7C240,171,300,181,360,186.7C420,192,480,192,540,181.3C600,171,660,149,720,154.7C780,160,840,192,900,208C960,224,1020,224,1080,208C1140,192,1200,160,1260,138.7C1320,117,1380,107,1410,101.3L1440,96L1440,0L1410,0C1380,0,1320,0,1260,0C1200,0,1140,0,1080,0C1020,0,960,0,900,0C840,0,780,0,720,0C660,0,600,0,540,0C480,0,420,0,360,0C300,0,240,0,180,0C120,0,60,0,30,0L0,0Z"></path>
+            <path fill="currentColor" fill-opacity="1" d="M0,96L30,106.7C60,117,120,139,180,154.7C240,171,300,181,360,186.7C420,192,480,192,540,181.3C600,171,660,149,720,154.7C780,160,840,192,900,208C960,224,1020,224,1080,208C1140,192,1200,160,1260,138.7C1320,117,1380,107,1410,101.3L1440,96L1440,320L1410,320C1380,320,1320,320,1260,320C1200,320,1140,320,1080,320C1020,320,960,320,900,320C840,320,780,320,720,320C660,320,600,320,540,320C480,320,420,320,360,320C300,320,240,320,180,320C120,320,60,320,30,320L0,320Z"></path>
           </svg>
         </div>
 
@@ -422,12 +516,12 @@
             Terima kasih atas perhatian dan doa restu Bapak/Ibu/Saudara/i, yang menjadi kebahagiaan serta kehormatan besar bagi kami.
           </p>
 
-          <h2 class="font-esthetic my-2" style="font-size: 2.2rem;">Wassalamualaikum Warahmatullahi Wabarakatuh</h2>
-          <h2 class="font-arabic pt-2" style="font-size: 2rem; color: var(--accent-gold);">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</h2>
+          <h2 class="font-esthetic fw-bold my-2" style="font-size: 2.2rem; color: var(--emerald-deep);">Wassalamualaikum Warahmatullahi Wabarakatuh</h2>
+          <h2 class="font-arabic pt-2" style="font-size: 2.1rem; color: var(--gold-main);">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</h2>
 
-          <div class="mt-3 pt-3 border-top">
+          <div class="mt-3 pt-3 border-top" style="border-color: var(--border-ornament) !important;">
             <small class="text-secondary d-block">Turut Mengundang &amp; Berbahagia:</small>
-            <strong class="d-block mt-1">Keluarga Besar Kedua Mempelai</strong>
+            <strong class="d-block mt-1" style="color: var(--emerald-deep);">Keluarga Besar Kedua Mempelai</strong>
             <small class="d-block text-secondary">Kel. Bapak Haedi &amp; Ibu E. Kuraesin</small>
             <small class="d-block text-secondary">Kel. Bapak K.H. Abdul Mu'in (Alm.) &amp; Ibu Hj. Eti Rohaeti</small>
           </div>
@@ -438,7 +532,7 @@
       </main>
 
       <!-- Bottom Navbar -->
-      <nav class="navbar navbar-expand sticky-bottom rounded-top-4 border-top shadow-lg p-0" id="navbar-menu">
+      <nav class="navbar navbar-expand sticky-bottom rounded-top-4 shadow-lg p-0" id="navbar-menu">
         <ul class="navbar-nav nav-justified w-100 align-items-center">
           <li class="nav-item">
             <a class="nav-link" href="#home">
@@ -459,15 +553,9 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#gift">
-              <i class="fa-solid fa-gift"></i>
-              <span class="d-block" style="font-size: 0.7rem;">Gift</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#comment">
-              <i class="fa-solid fa-comments"></i>
-              <span class="d-block" style="font-size: 0.7rem;">Ucapan</span>
+            <a class="nav-link" href="#wedding-date">
+              <i class="fa-solid fa-location-dot"></i>
+              <span class="d-block" style="font-size: 0.7rem;">Lokasi</span>
             </a>
           </li>
         </ul>
@@ -476,27 +564,28 @@
   </div>
 
   <!-- Welcome Page / Open Invitation -->
-  <div class="bg-white-black d-flex justify-content-center align-items-center" id="welcome">
-    <div class="d-flex flex-column text-center px-3" style="max-width: 420px;">
-      <div class="font-arabic fs-3 mb-1" style="color: var(--accent-gold);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-      <h2 class="font-esthetic mb-3" style="font-size: 2.3rem;">The Wedding Of</h2>
+  <div class="d-flex justify-content-center align-items-center px-3" id="welcome">
+    <div class="welcome-arch d-flex flex-column text-center">
+      <div class="font-arabic fs-3 mb-1" style="color: var(--gold-bright);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <h2 class="font-esthetic fw-bold mb-3" style="font-size: 2.3rem; color: #fdf8ec;">Walimatul 'Urs</h2>
 
-      <div class="img-center-crop border border-3 border-light shadow mb-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(145deg, #164232, #235c47);">
-        <svg viewBox="0 0 120 120" width="128" height="128" fill="none" aria-hidden="true">
-          <circle cx="60" cy="60" r="52" stroke="#e8cb8e" stroke-width="1.5" stroke-dasharray="4 3" />
-          <path d="M60 16 L69 36 L91 36 L73 49 L80 70 L60 57 L40 70 L47 49 L29 36 L51 36 Z" stroke="#e8cb8e" stroke-width="1.3" fill="rgba(232,203,142,0.12)" />
-          <text x="60" y="92" text-anchor="middle" fill="#f7e7c1" font-family="Georgia, serif" font-size="16" font-weight="bold">U &amp; S</text>
+      <div class="img-center-crop frame-ring mb-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0b241a, #1d5c46);">
+        <svg viewBox="0 0 140 140" width="138" height="138" fill="none" aria-hidden="true">
+          <circle cx="70" cy="70" r="62" stroke="#f2d594" stroke-width="1.3" stroke-dasharray="4 3" />
+          <path d="M32 94 V64 C32 41 48 26 70 26 C92 26 108 41 108 64 V94 Z" stroke="#f2d594" stroke-width="1.6" fill="rgba(242,213,148,0.14)" />
+          <text x="70" y="68" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="18" font-weight="bold">U &amp; S</text>
+          <text x="70" y="85" text-anchor="middle" fill="#f2d594" font-family="sans-serif" font-size="8.5" letter-spacing="1.5">10.12.2026</text>
         </svg>
       </div>
 
-      <h2 class="font-esthetic mb-3" style="font-size: 2.75rem;">Ulum &amp; Sibad</h2>
+      <h2 class="font-royal mb-3" style="font-size: 1.75rem; color: #ffffff;">Ulum &amp; Sibad</h2>
 
-      <div id="guest-name" class="mb-2">
-        <small class="text-secondary d-block">Kepada Yth. Bapak/Ibu/Saudara/i:</small>
-        <strong class="fs-5" id="guestDisplayName">Tamu Undangan</strong>
+      <div id="guest-name" class="mb-2 px-3 py-2 rounded-4" style="background: rgba(255,255,255,0.08); border: 1px dashed rgba(242,213,148,0.5);">
+        <small class="d-block" style="color: rgba(253,248,236,0.78);">Kepada Yth. Bapak/Ibu/Saudara/i:</small>
+        <strong class="fs-5" id="guestDisplayName" style="color: var(--gold-bright);">Tamu Undangan</strong>
       </div>
 
-      <button type="button" id="btnOpenWelcome" class="btn btn-light border shadow rounded-4 mt-3 mx-auto px-4 py-2 fw-semibold">
+      <button type="button" id="btnOpenWelcome" class="btn btn-gold-open rounded-4 mt-3 mx-auto px-4 py-2">
         <i class="fa-solid fa-envelope-open fa-bounce me-2"></i>Open Invitation
       </button>
     </div>
@@ -504,12 +593,12 @@
 
   <!-- Floating Action Buttons (Theme & Music) -->
   <div class="d-flex position-fixed flex-column" style="bottom: 11vh; right: 2vh; z-index: 1030;">
-    <button type="button" id="button-theme" class="btn bg-light-dark border btn-sm rounded-circle shadow-sm mt-2" style="width: 2.5rem; height: 2.5rem;" aria-label="Ganti tema terang/gelap">
-      <i class="fa-solid fa-circle-half-stroke"></i>
+    <button type="button" id="button-theme" class="btn bg-theme-auto btn-sm rounded-circle shadow-sm mt-2" style="width: 2.5rem; height: 2.5rem;" aria-label="Ganti tema terang/gelap">
+      <i class="fa-solid fa-circle-half-stroke" style="color: var(--gold-main);"></i>
     </button>
 
-    <button type="button" id="button-music" class="btn bg-light-dark border btn-sm rounded-circle shadow-sm mt-2" style="width: 2.5rem; height: 2.5rem;" aria-label="Putar atau jeda musik">
-      <i id="musicIcon" class="fa-solid fa-circle-play spin-button spin-paused"></i>
+    <button type="button" id="button-music" class="btn bg-theme-auto btn-sm rounded-circle shadow-sm mt-2" style="width: 2.5rem; height: 2.5rem;" aria-label="Putar atau jeda musik">
+      <i id="musicIcon" class="fa-solid fa-circle-play spin-button spin-paused" style="color: var(--gold-main);"></i>
     </button>
   </div>
 
@@ -532,9 +621,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const toParam = urlParams.get("to");
     if (toParam && toParam.trim() !== "") {
-      const cleanGuest = toParam.trim();
-      document.getElementById("guestDisplayName").textContent = cleanGuest;
-      document.getElementById("form-name").value = cleanGuest;
+      document.getElementById("guestDisplayName").textContent = toParam.trim();
     }
 
     // 2. Desktop Background Slideshow
@@ -632,10 +719,10 @@
       setMusic(true);
       if (typeof confetti === "function") {
         confetti({
-          particleCount: 60,
+          particleCount: 65,
           spread: 75,
           origin: { y: 0.6 },
-          colors: ["#164232", "#b58938", "#f0d7a2"]
+          colors: ["#0f3d2e", "#b68938", "#f2d594"]
         });
       }
     });
@@ -661,117 +748,6 @@
       gcal.searchParams.set("details", "Akad Nikah & Resepsi (01 Rajab 1448 H / 10 Desember 2026 pukul 08.00 WIB)");
       gcal.searchParams.set("location", VENUE_ADDRESS);
       window.open(gcal.toString(), "_blank", "noopener");
-    });
-
-    // 8. Copy Helper
-    function copyText(text, btn) {
-      navigator.clipboard?.writeText(text);
-      const original = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-check me-1"></i>Tersalin';
-      setTimeout(() => { btn.innerHTML = original; }, 1800);
-    }
-
-    // 9. Ucapan & Doa + Double-tap / Click Like
-    const STORAGE_KEY = "ulum_sibad_comments_v1";
-    const initialComments = [
-      {
-        id: 1,
-        name: "Keluarga Besar",
-        presence: "Doa Restu",
-        comment: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah.",
-        likes: 3,
-        liked: false
-      }
-    ];
-
-    function loadComments() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) && saved.length ? saved : initialComments;
-      } catch (_) {
-        return initialComments;
-      }
-    }
-
-    let comments = loadComments();
-
-    function saveComments() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(comments)); } catch (_) {}
-    }
-
-    function renderComments() {
-      const container = document.getElementById("commentsList");
-      container.innerHTML = "";
-      comments.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "bg-theme-auto rounded-4 shadow-sm p-3 border comment-card";
-        card.title = "Ketuk untuk menyukai ucapan ini";
-
-        card.addEventListener("click", () => {
-          item.liked = !item.liked;
-          item.likes += item.liked ? 1 : -1;
-          saveComments();
-          renderComments();
-        });
-
-        const top = document.createElement("div");
-        top.className = "d-flex justify-content-between align-items-center mb-1";
-
-        const left = document.createElement("div");
-        const nameEl = document.createElement("strong");
-        nameEl.textContent = item.name;
-        const badgeEl = document.createElement("span");
-        badgeEl.className = "badge bg-secondary-subtle text-body ms-2 rounded-pill";
-        badgeEl.style.fontSize = "0.7rem";
-        badgeEl.textContent = item.presence;
-        left.appendChild(nameEl);
-        left.appendChild(badgeEl);
-
-        const likeEl = document.createElement("span");
-        likeEl.className = "small " + (item.liked ? "text-danger fw-bold" : "text-secondary");
-        likeEl.innerHTML = `<i class="fa-${item.liked ? "solid" : "regular"} fa-heart me-1"></i>${item.likes}`;
-
-        top.appendChild(left);
-        top.appendChild(likeEl);
-
-        const body = document.createElement("p");
-        body.className = "m-0 small";
-        body.textContent = item.comment;
-
-        card.appendChild(top);
-        card.appendChild(body);
-        container.appendChild(card);
-      });
-    }
-
-    renderComments();
-
-    document.getElementById("commentForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("form-name").value.trim();
-      const presence = document.getElementById("form-presence").value;
-      const comment = document.getElementById("form-comment").value.trim();
-      if (!name || !comment) return;
-
-      comments = [
-        { id: Date.now(), name, presence, comment, likes: 1, liked: true },
-        ...comments
-      ];
-      saveComments();
-      renderComments();
-      document.getElementById("form-comment").value = "";
-
-      if (typeof confetti === "function") {
-        confetti({ particleCount: 30, spread: 55, origin: { y: 0.75 } });
-      }
-    });
-
-    document.getElementById("btnWaSend").addEventListener("click", () => {
-      const name = document.getElementById("form-name").value.trim() || "Tamu Undangan";
-      const presence = document.getElementById("form-presence").value;
-      const comment = document.getElementById("form-comment").value.trim() || "Barakallahu lakuma wa baraka 'alaikuma.";
-      const text = `Assalamu'alaikum, saya ${name} (${presence}). Doa untuk Walimatul 'Urs M. Saiful Ulum & Siti Badriah: ${comment}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   </script>
 </body>
