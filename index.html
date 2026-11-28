@@ -26,13 +26,14 @@
       --text-secondary: #4e6359;
       --emerald-deep: #0f3d2e;
       --emerald-mid: #1d5c46;
-      --emerald-soft: rgba(15, 61, 46, 0.09);
       --gold-main: #b68938;
       --gold-bright: #f2d594;
       --gold-soft: rgba(182, 137, 56, 0.16);
       --border-ornament: rgba(182, 137, 56, 0.36);
       --wave-color: #fdfaf2;
       --pattern-opacity: 0.24;
+      --siluet-blend: multiply;
+      --siluet-filter: contrast(1.08);
     }
 
     [data-bs-theme="dark"] {
@@ -44,13 +45,14 @@
       --text-secondary: #b7c9c0;
       --emerald-deep: #8ad1b2;
       --emerald-mid: #2b7559;
-      --emerald-soft: rgba(138, 209, 178, 0.12);
       --gold-main: #e3b966;
       --gold-bright: #fce5b2;
       --gold-soft: rgba(227, 185, 102, 0.16);
       --border-ornament: rgba(227, 185, 102, 0.34);
       --wave-color: #142c22;
       --pattern-opacity: 0.16;
+      --siluet-blend: normal;
+      --siluet-filter: invert(0.95) sepia(0.22) hue-rotate(8deg) contrast(1.05);
     }
 
     html {
@@ -69,7 +71,6 @@
         radial-gradient(circle at 50% 88%, rgba(182, 137, 56, 0.18), transparent 52%);
     }
 
-    /* Pola Geometris Islami di Latar Belakang */
     .islamic-pattern {
       position: fixed;
       inset: 0;
@@ -139,13 +140,29 @@
       margin-bottom: -1px;
     }
 
-    /* Bingkai Foto & Emblem */
+    /* Bingkai Foto Mempelai & Cover Depan */
     .img-center-crop {
-      width: 12rem;
-      height: 12rem;
+      width: 12.2rem;
+      height: 12.2rem;
       object-fit: cover;
+      object-position: top center;
       border-radius: 50%;
       position: relative;
+      background-color: #ffffff;
+    }
+
+    .cover-medal-anim {
+      animation: medalFloat 3.8s ease-in-out infinite;
+    }
+
+    @keyframes medalFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.025); }
+    }
+
+    .siluet-img {
+      mix-blend-mode: var(--siluet-blend);
+      filter: var(--siluet-filter);
     }
 
     .frame-ring {
@@ -155,38 +172,6 @@
         0 16px 32px rgba(15, 61, 46, 0.22);
     }
 
-    /* Animasi Siluet Pasangan Pengantin di Bagian Awal */
-    .siluet-groom-anim {
-      transform-origin: 44px 106px;
-      animation: groomSway 4.2s ease-in-out infinite;
-    }
-
-    .siluet-bride-anim {
-      transform-origin: 96px 106px;
-      animation: brideSway 4.2s ease-in-out infinite;
-    }
-
-    .siluet-spark-anim {
-      transform-origin: 70px 44px;
-      animation: sparkPulse 2.6s ease-in-out infinite;
-    }
-
-    @keyframes groomSway {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-3px) rotate(1.8deg); }
-    }
-
-    @keyframes brideSway {
-      0%, 100% { transform: translateY(0px) rotate(1.5deg); }
-      50% { transform: translateY(-3px) rotate(-1.8deg); }
-    }
-
-    @keyframes sparkPulse {
-      0%, 100% { transform: scale(0.92); opacity: 0.75; }
-      50% { transform: scale(1.15); opacity: 1; }
-    }
-
-    /* Desktop Left Panel */
     .desktop-slide {
       position: absolute;
       inset: 0;
@@ -198,7 +183,6 @@
       opacity: 1;
     }
 
-    /* Scroll Wheel */
     .mouse-animation {
       width: 1.5rem;
       height: 2.6rem;
@@ -216,7 +200,6 @@
       100% { transform: translateY(0.85rem); opacity: 0; }
     }
 
-    /* Floating Ornament Animation */
     .animate-love {
       animation: floatStar 3.4s ease-in-out infinite;
       color: var(--gold-main);
@@ -227,7 +210,6 @@
       50% { transform: translateY(-7px) rotate(8deg) scale(1.12); }
     }
 
-    /* Music Spin */
     .spin-button {
       animation: spinIcon 6s linear infinite;
     }
@@ -241,7 +223,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Welcome Overlay */
     #welcome {
       position: fixed;
       inset: 0;
@@ -283,7 +264,6 @@
       color: #0d241b;
     }
 
-    /* Bottom Navbar */
     #navbar-menu {
       background: linear-gradient(180deg, var(--bg-card), var(--bg-card-tint));
       border-top: 1.5px solid var(--border-ornament) !important;
@@ -339,39 +319,8 @@
           <div class="position-relative text-center px-3">
             <h1 class="font-esthetic fw-bold pt-5 pb-2 m-0" style="font-size: 2.65rem; color: var(--emerald-deep);">Walimatul 'Ursy</h1>
 
-            <!-- Animasi Siluet Catin Pria Berpeci & Wanita Berkerudung -->
-            <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0d2b20, #1a543f);">
-              <svg viewBox="0 0 140 140" width="142" height="142" fill="none" aria-label="Animasi siluet pengantin pria berpeci dan wanita berkerudung">
-                <circle cx="70" cy="70" r="63" stroke="#f2d594" stroke-width="1.2" stroke-dasharray="4 3" />
-
-                <!-- Siluet Pria Berpeci (Kiri) -->
-                <g class="siluet-groom-anim" fill="#f2d594">
-                  <!-- Peci -->
-                  <path d="M29 44 L31 35 C31 33.5 32.5 32.5 34.5 32.5 L53.5 32.5 C55.5 32.5 57 33.5 57 35 L59 44 Z" />
-                  <!-- Kepala -->
-                  <circle cx="44" cy="53" r="10.5" />
-                  <!-- Leher & Bahu/Baju -->
-                  <path d="M40.5 62.5 H47.5 V67 H40.5 Z" />
-                  <path d="M21 104 C22 79 31 67 44 67 C57 67 65 78 66 104 Z" />
-                </g>
-
-                <!-- Siluet Wanita Berkerudung (Kanan) -->
-                <g class="siluet-bride-anim" fill="#fdf8ec">
-                  <!-- Kerudung/Hijab -->
-                  <path d="M95 34 C81 34 74 46 73 67 C72.5 76 70.5 82 68 85 L122 85 C119.5 82 117.5 76 117 67 C116 46 109 34 95 34 Z" />
-                  <!-- Wajah dalam kerudung -->
-                  <circle cx="95" cy="54" r="9.5" fill="#174a38" />
-                  <path d="M85.5 54 C85.5 47 90 43 95 43 C100 43 104.5 47 104.5 54 C104.5 60 100.5 64 95 64 C89.5 64 85.5 60 85.5 54 Z" fill="#fdf8ec" opacity="0.22" />
-                  <!-- Busana -->
-                  <path d="M72 104 C73.5 82 82 74 95 74 C108 74 116.5 82 118 104 Z" />
-                </g>
-
-                <!-- Aksen Bintang/Hati Kecil di Tengah -->
-                <g class="siluet-spark-anim" fill="#f2d594">
-                  <path d="M70 36 L72 41 L77 41 L73 44 L74.5 49 L70 46 L65.5 49 L67 44 L63 41 L68 41 Z" />
-                </g>
-              </svg>
-            </div>
+            <!-- Gambar Medali Catin & Cincin di Bagian Awal Home -->
+            <img src="cover.jpg" alt="Walimatul Ursy Ulum & Sibad" class="img-center-crop cover-medal-anim frame-ring my-3 mx-auto d-block" />
 
             <h2 class="font-royal my-2" style="font-size: 1.85rem; color: var(--emerald-deep);">Ulum &amp; Sibad</h2>
             <p class="mb-1 fw-bold" style="font-size: 1.05rem;">Kamis, 10 Desember 2026</p>
@@ -407,27 +356,14 @@
           </p>
 
           <div class="overflow-x-hidden pb-4">
-            <!-- Mempelai Pria: Siluet Pria Memakai Peci -->
+            <!-- Mempelai Pria -->
             <div class="position-relative">
               <div class="position-absolute" style="top: 0%; right: 6%;">
                 <i class="fa-solid fa-star-and-crescent fa-xl animate-love"></i>
               </div>
 
               <div data-aos="fade-right" data-aos-duration="1200" class="pb-1">
-                <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0d2b20, #1f5c46);">
-                  <svg viewBox="0 0 140 140" width="136" height="136" fill="none" aria-label="Siluet pengantin pria memakai peci">
-                    <circle cx="70" cy="70" r="61" stroke="#f2d594" stroke-width="1.2" stroke-dasharray="4 3" />
-                    <g fill="#f2d594">
-                      <!-- Peci -->
-                      <path d="M51 39 L53.5 28.5 C53.5 27 55 26 57 26 L83 26 C85 26 86.5 27 86.5 28.5 L89 39 Z" />
-                      <!-- Kepala -->
-                      <circle cx="70" cy="51" r="13" />
-                      <!-- Leher & Bahu -->
-                      <rect x="65.5" y="63" width="9" height="6" rx="2" />
-                      <path d="M38 112 C40 82 52 69 70 69 C88 69 100 82 102 112 Z" />
-                    </g>
-                  </svg>
-                </div>
+                <img src="cowo.jpg" alt="Siluet M. Saiful Ulum" class="img-center-crop siluet-img frame-ring my-3 mx-auto d-block" />
                 <h2 class="font-esthetic fw-bold m-0" style="font-size: 2.35rem; color: var(--emerald-deep);">M. Saiful Ulum</h2>
                 <p class="small fw-bold mb-2" style="color: var(--gold-main);">(Eful / Ulum)</p>
                 <p class="mt-2 mb-1 fw-bold" style="font-size: 1.05rem;">Putra ke-lima</p>
@@ -439,26 +375,14 @@
 
             <h2 class="font-esthetic fw-bold my-3" style="font-size: 4rem; color: var(--gold-main);">&amp;</h2>
 
-            <!-- Mempelai Wanita: Siluet Wanita Berkerudung -->
+            <!-- Mempelai Wanita -->
             <div class="position-relative">
               <div class="position-absolute" style="top: 0%; left: 6%;">
                 <i class="fa-solid fa-moon fa-xl animate-love"></i>
               </div>
 
               <div data-aos="fade-left" data-aos-duration="1200" class="pb-1">
-                <div class="img-center-crop frame-ring my-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #5e3e12, #a8792c);">
-                  <svg viewBox="0 0 140 140" width="136" height="136" fill="none" aria-label="Siluet pengantin wanita berkerudung">
-                    <circle cx="70" cy="70" r="61" stroke="#fdf8ec" stroke-width="1.2" stroke-dasharray="4 3" />
-                    <g fill="#fdf8ec">
-                      <!-- Kerudung/Hijab -->
-                      <path d="M70 26 C52 26 43 41 41.5 69 C41 80 38.5 87 35 91 L105 91 C101.5 87 99 80 98.5 69 C97 41 88 26 70 26 Z" />
-                      <!-- Wajah -->
-                      <circle cx="70" cy="52" r="11.5" fill="#7c561d" />
-                      <!-- Busana -->
-                      <path d="M40 112 C42 84 53 74 70 74 C87 74 98 84 100 112 Z" />
-                    </g>
-                  </svg>
-                </div>
+                <img src="cewe.jpg" alt="Siluet Siti Badriah" class="img-center-crop siluet-img frame-ring my-3 mx-auto d-block" />
                 <h2 class="font-esthetic fw-bold m-0" style="font-size: 2.35rem; color: var(--emerald-deep);">Siti Badriah</h2>
                 <p class="small fw-bold mb-2" style="color: var(--gold-main);">(Sibad)</p>
                 <p class="mt-2 mb-1 fw-bold" style="font-size: 1.05rem;">Putri ke-enam</p>
@@ -619,32 +543,8 @@
       <div class="font-arabic fs-3 mb-1" style="color: var(--gold-bright);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       <h2 class="font-esthetic fw-bold mb-3" style="font-size: 2.3rem; color: #fdf8ec;">Walimatul 'Urs</h2>
 
-      <!-- Animasi Siluet Catin Pria Berpeci & Wanita Berkerudung di Halaman Pembuka -->
-      <div class="img-center-crop frame-ring mb-3 mx-auto d-flex align-items-center justify-content-center" style="background: linear-gradient(155deg, #0b241a, #1d5c46);">
-        <svg viewBox="0 0 140 140" width="138" height="138" fill="none" aria-label="Animasi siluet pengantin pria berpeci dan wanita berkerudung">
-          <circle cx="70" cy="70" r="62" stroke="#f2d594" stroke-width="1.2" stroke-dasharray="4 3" />
-
-          <!-- Siluet Pria Berpeci (Kiri) -->
-          <g class="siluet-groom-anim" fill="#f2d594">
-            <path d="M29 44 L31 35 C31 33.5 32.5 32.5 34.5 32.5 L53.5 32.5 C55.5 32.5 57 33.5 57 35 L59 44 Z" />
-            <circle cx="44" cy="53" r="10.5" />
-            <path d="M40.5 62.5 H47.5 V67 H40.5 Z" />
-            <path d="M21 104 C22 79 31 67 44 67 C57 67 65 78 66 104 Z" />
-          </g>
-
-          <!-- Siluet Wanita Berkerudung (Kanan) -->
-          <g class="siluet-bride-anim" fill="#fdf8ec">
-            <path d="M95 34 C81 34 74 46 73 67 C72.5 76 70.5 82 68 85 L122 85 C119.5 82 117.5 76 117 67 C116 46 109 34 95 34 Z" />
-            <circle cx="95" cy="54" r="9.5" fill="#174a38" />
-            <path d="M72 104 C73.5 82 82 74 95 74 C108 74 116.5 82 118 104 Z" />
-          </g>
-
-          <!-- Aksen Tengah -->
-          <g class="siluet-spark-anim" fill="#f2d594">
-            <path d="M70 36 L72 41 L77 41 L73 44 L74.5 49 L70 46 L65.5 49 L67 44 L63 41 L68 41 Z" />
-          </g>
-        </svg>
-      </div>
+      <!-- Gambar Medali Catin & Cincin di Halaman Pembuka (Paling Depan) -->
+      <img src="cover.jpg" alt="Walimatul Ursy Ulum & Sibad" class="img-center-crop cover-medal-anim frame-ring mb-3 mx-auto d-block" />
 
       <h2 class="font-royal mb-3" style="font-size: 1.75rem; color: #ffffff;">Ulum &amp; Sibad</h2>
 
@@ -670,12 +570,10 @@
     </button>
   </div>
 
-  <!-- Audio (otomatis memakai music.mp3 jika ada di repo, atau alunan chime islami bawaan) -->
   <audio id="bgMusic" loop preload="none">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -685,14 +583,12 @@
 
     const VENUE_ADDRESS = "Komplek Pondok Pesantren Roudlatul Mubtadiin, Kp. Cinagara RT 01 RW 05, Ds. Cinagara, Kec. Malangbong, Kab. Garut";
 
-    // 1. Parameter ?to=Nama+Tamu
     const urlParams = new URLSearchParams(window.location.search);
     const toParam = urlParams.get("to");
     if (toParam && toParam.trim() !== "") {
       document.getElementById("guestDisplayName").textContent = toParam.trim();
     }
 
-    // 2. Desktop Background Slideshow
     const slides = document.querySelectorAll(".desktop-slide");
     let slideIdx = 0;
     if (slides.length > 1) {
@@ -703,14 +599,12 @@
       }, 4500);
     }
 
-    // 3. Theme Toggle (Light / Dark)
     const htmlEl = document.documentElement;
     document.getElementById("button-theme").addEventListener("click", () => {
       const current = htmlEl.getAttribute("data-bs-theme");
       htmlEl.setAttribute("data-bs-theme", current === "dark" ? "light" : "dark");
     });
 
-    // 4. Music Controller (music.mp3 + fallback chime islami lembut)
     const bgMusic = document.getElementById("bgMusic");
     const btnMusic = document.getElementById("button-music");
     const musicIcon = document.getElementById("musicIcon");
@@ -781,7 +675,6 @@
 
     btnMusic.addEventListener("click", () => setMusic(!isPlaying));
 
-    // 5. Open Invitation + Confetti
     document.getElementById("btnOpenWelcome").addEventListener("click", () => {
       document.getElementById("welcome").classList.add("hide-welcome");
       setMusic(true);
@@ -795,7 +688,6 @@
       }
     });
 
-    // 6. Countdown Kamis, 10 Desember 2026 pukul 08:00 WIB
     const targetTime = new Date("2026-12-10T08:00:00+07:00").getTime();
     function updateTimer() {
       const diff = Math.max(0, targetTime - Date.now());
@@ -807,7 +699,6 @@
     updateTimer();
     setInterval(updateTimer, 1000);
 
-    // 7. Save Google Calendar
     document.getElementById("btnSaveGoogleCal").addEventListener("click", () => {
       const gcal = new URL("https://calendar.google.com/calendar/render");
       gcal.searchParams.set("action", "TEMPLATE");
