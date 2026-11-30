@@ -132,6 +132,25 @@
       color: #10241c;
     }
 
+    .btn-gold-solid {
+      background: linear-gradient(135deg, #d8ab54 0%, #b68938 60%, #966b21 100%);
+      color: #0d241b;
+      font-weight: 700;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold-solid:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      color: #0d241b;
+    }
+
+    .btn-gold-solid:disabled {
+      opacity: 0.82;
+      cursor: wait;
+    }
+
     .color-theme-svg {
       color: var(--wave-color);
       display: block;
@@ -326,9 +345,17 @@
             <p class="mb-1 fw-bold" style="font-size: 1.05rem;">Kamis, 10 Desember 2026</p>
             <p class="mb-3 small fw-semibold" style="color: var(--gold-main);">01 Rajab 1448 H</p>
 
-            <button type="button" id="btnSaveGoogleCal" class="btn btn-outline-auto btn-sm shadow rounded-pill px-3 py-1" style="font-size: 0.825rem;">
-              <i class="fa-solid fa-calendar-check me-2" style="color: var(--gold-main);"></i>Save Google Calendar
-            </button>
+            <!-- Tombol Aksi: Google Calendar & 1-Klik Jadi Video -->
+            <div class="d-flex flex-column align-items-center gap-2">
+              <button type="button" id="btnSaveGoogleCal" class="btn btn-outline-auto btn-sm shadow rounded-pill px-3 py-1" style="font-size: 0.825rem; min-width: 225px;">
+                <i class="fa-solid fa-calendar-check me-2" style="color: var(--gold-main);"></i>Save Google Calendar
+              </button>
+
+              <button type="button" id="btnRecordVideo" class="btn btn-gold-solid btn-sm shadow rounded-pill px-3 py-1" style="font-size: 0.825rem; min-width: 225px;">
+                <i class="fa-solid fa-clapperboard me-2"></i><span id="btnRecordVideoText">Jadikan Undangan Video</span>
+              </button>
+              <small id="videoRecordStatus" class="text-secondary d-none" style="font-size: 0.72rem;"></small>
+            </div>
 
             <div class="d-flex justify-content-center align-items-center mt-4 mb-2">
               <div class="mouse-animation border border-2 rounded-5 px-2 py-1 opacity-75" style="border-color: var(--gold-main) !important;">
@@ -541,7 +568,7 @@
       <div class="font-arabic fs-3 mb-1" style="color: var(--gold-bright);">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
       <h2 class="font-esthetic fw-bold mb-3" style="font-size: 2.3rem; color: #fdf8ec;">Walimatul 'Ursy</h2>
 
-      <!-- Gambar Medali Catin & Cincin di Halaman Pembuka Ursling Depan) -->
+      <!-- Gambar Medali Catin & Cincin di Halaman Pembuka -->
       <img src="cover.jpg" alt="Walimatul Ursy Ulum & Sibad" class="img-center-crop cover-medal-anim frame-ring mb-3 mx-auto d-block" />
 
       <h2 class="font-royal mb-3" style="font-size: 1.75rem; color: #ffffff;">Ulum &amp; Sibad</h2>
@@ -583,9 +610,8 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const toParam = urlParams.get("to");
-    if (toParam && toParam.trim() !== "") {
-      document.getElementById("guestDisplayName").textContent = toParam.trim();
-    }
+    const guestNameText = (toParam && toParam.trim() !== "") ? toParam.trim() : "Tamu Undangan";
+    document.getElementById("guestDisplayName").textContent = guestNameText;
 
     const slides = document.querySelectorAll(".desktop-slide");
     let slideIdx = 0;
@@ -700,11 +726,355 @@
     document.getElementById("btnSaveGoogleCal").addEventListener("click", () => {
       const gcal = new URL("https://calendar.google.com/calendar/render");
       gcal.searchParams.set("action", "TEMPLATE");
-      gcal.searchParams.set("text", "Walimatul 'Urs — M. Saiful Ulum & Siti Badriah");
+      gcal.searchParams.set("text", "Walimatul 'Ursy — M. Saiful Ulum & Siti Badriah");
       gcal.searchParams.set("dates", "20261210T010000Z/20261210T070000Z");
       gcal.searchParams.set("details", "Akad & Resepsi Pernikahan (01 Rajab 1448 H / 10 Desember 2026 pukul 08.00 WIB)");
       gcal.searchParams.set("location", VENUE_ADDRESS);
       window.open(gcal.toString(), "_blank", "noopener");
+    });
+
+    // =========================================================================
+    // 8. 1-KLIK UBAH WEB UNDANGAN MENJADI FILE VIDEO & DOWNLOAD OTOMATIS
+    // =========================================================================
+    const btnRecordVideo = document.getElementById("btnRecordVideo");
+    const btnRecordVideoText = document.getElementById("btnRecordVideoText");
+    const videoRecordStatus = document.getElementById("videoRecordStatus");
+
+    function loadImgSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function drawWrappedLines(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(" ");
+      let line = "";
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, cy);
+          line = words[i] + " ";
+          cy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, cy);
+      return cy;
+    }
+
+    async function convertWebInvitationToVideo() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1280;
+      const ctx = canvas.getContext("2d");
+
+      // Ambil gambar aset dari web undangan
+      const [coverImg, cowoImg, ceweImg] = await Promise.all([
+        loadImgSafe("cover.jpg"),
+        loadImgSafe("cowo.jpg"),
+        loadImgSafe("cewe.jpg")
+      ]);
+
+      // Siapkan audio chime agar video memiliki suara
+      let audioContext = null;
+      let audioDest = null;
+      let melodyInterval = null;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioContext = new AC();
+          audioDest = audioContext.createMediaStreamDestination();
+          const scale = [293.66, 349.23, 392.00, 440.00, 523.25, 440.00, 392.00, 349.23];
+          let step = 0;
+          const tickTone = () => {
+            if (!audioContext || audioContext.state === "closed") return;
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(scale[step % scale.length], now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+            osc.connect(gain);
+            gain.connect(audioDest);
+            osc.start(now);
+            osc.stop(now + 1.15);
+            step++;
+          };
+          tickTone();
+          melodyInterval = setInterval(tickTone, 900);
+        }
+      } catch (_) {}
+
+      const stream = canvas.captureStream(30);
+      if (audioDest) {
+        audioDest.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+      }
+
+      const mimeOptions = [
+        "video/mp4;codecs=avc1,mp4a.40.2",
+        "video/mp4",
+        "video/webm;codecs=vp9,opus",
+        "video/webm"
+      ];
+      const selectedMime = mimeOptions.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+      const mediaRecorder = selectedMime
+        ? new MediaRecorder(stream, { mimeType: selectedMime, videoBitsPerSecond: 3000000 })
+        : new MediaRecorder(stream);
+
+      const recordedChunks = [];
+      mediaRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) recordedChunks.push(ev.data);
+      };
+
+      const durationMs = 12000; // 12 detik animasi slide/scroll dari web undangan
+      const startTs = performance.now();
+
+      // Sinkronkan scroll halaman web asli saat perekaman berjalan
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+      function renderScene(now) {
+        const elapsed = now - startTs;
+        const p = Math.min(1, elapsed / durationMs);
+
+        // Scroll web asli perlahan selama perekaman
+        if (maxScroll > 0) {
+          window.scrollTo(0, maxScroll * p);
+        }
+
+        // Latar tema web undangan
+        const bgGrad = ctx.createLinearGradient(0, 0, 720, 1280);
+        bgGrad.addColorStop(0, "#efe9dc");
+        bgGrad.addColorStop(0.5, "#e4ece6");
+        bgGrad.addColorStop(1, "#efe9dc");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 720, 1280);
+
+        // Kartu utama web undangan
+        ctx.fillStyle = "#fdfaf2";
+        drawRoundedRect(ctx, 36, 44, 648, 1192, 36);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(182, 137, 56, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Posisi vertikal dinamis (mensimulasikan alur scroll dari atas ke bawah)
+        const scrollOffset = p * 780;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(42, 50, 636, 1180, 32);
+        ctx.clip();
+        ctx.translate(0, -scrollOffset);
+
+        ctx.textAlign = "center";
+
+        // --- BAGIAN 1: HOME & COVER ---
+        ctx.fillStyle = "#b68938";
+        ctx.font = "bold 32px 'Amiri', Georgia, serif";
+        ctx.fillText("بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", 360, 125);
+
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 48px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("Walimatul 'Ursy", 360, 185);
+
+        const floatY = Math.sin(elapsed * 0.004) * 6;
+        const rCover = 128;
+        const cyCover = 355 + floatY;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(360, cyCover, rCover + 7, 0, Math.PI * 2);
+        ctx.fillStyle = "#b68938";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(360, cyCover, rCover, 0, Math.PI * 2);
+        ctx.clip();
+        if (coverImg) {
+          ctx.drawImage(coverImg, 360 - rCover, cyCover - rCover, rCover * 2, rCover * 2);
+        } else {
+          ctx.fillStyle = "#0f3d2e";
+          ctx.fillRect(360 - rCover, cyCover - rCover, rCover * 2, rCover * 2);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 44px 'Cinzel Decorative', Georgia, serif";
+        ctx.fillText("Ulum & Sibad", 360, 545);
+
+        ctx.fillStyle = "#132a21";
+        ctx.font = "bold 26px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Kamis, 10 Desember 2026", 360, 592);
+
+        ctx.fillStyle = "#b68938";
+        ctx.font = "bold 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("01 Rajab 1448 H • Pukul 08.00 WIB – Selesai", 360, 628);
+
+        // Badge Tamu
+        ctx.fillStyle = "#f4efe3";
+        ctx.strokeStyle = "rgba(182, 137, 56, 0.55)";
+        ctx.lineWidth = 2;
+        drawRoundedRect(ctx, 130, 658, 460, 88, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#4e6359";
+        ctx.font = "18px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Kepada Yth. Bapak/Ibu/Saudara/i:", 360, 692);
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 26px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(guestNameText, 360, 728);
+
+        // --- BAGIAN 2: MEMPELAI ---
+        ctx.fillStyle = "#b68938";
+        ctx.font = "bold 28px 'Amiri', Georgia, serif";
+        ctx.fillText("ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ", 360, 815);
+
+        // Pria
+        const rBride = 92;
+        const yMan = 935;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(360, yMan, rBride + 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#b68938";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(360, yMan, rBride, 0, Math.PI * 2);
+        ctx.clip();
+        if (cowoImg) {
+          ctx.drawImage(cowoImg, 360 - rBride, yMan - rBride, rBride * 2, rBride * 2);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 36px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("M. Saiful Ulum", 360, 1072);
+        ctx.fillStyle = "#4e6359";
+        ctx.font = "19px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Putra ke-lima Bapak Haedi & Ibu E. Kuraesin", 360, 1105);
+
+        ctx.fillStyle = "#b68938";
+        ctx.font = "bold 46px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("&", 360, 1158);
+
+        // Wanita
+        const yWoman = 1265;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(360, yWoman, rBride + 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#b68938";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(360, yWoman, rBride, 0, Math.PI * 2);
+        ctx.clip();
+        if (ceweImg) {
+          ctx.drawImage(ceweImg, 360 - rBride, yWoman - rBride, rBride * 2, rBride * 2);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 36px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText("Siti Badriah", 360, 1402);
+        ctx.fillStyle = "#4e6359";
+        ctx.font = "19px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Putri ke-enam Bapak K.H. Abdul Mu'in (Alm.) & Ibu Hj. Eti Rohaeti", 360, 1435);
+
+        // --- BAGIAN 3: LOKASI & PENUTUP ---
+        ctx.fillStyle = "#f4efe3";
+        ctx.strokeStyle = "rgba(182, 137, 56, 0.45)";
+        drawRoundedRect(ctx, 85, 1475, 550, 165, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f3d2e";
+        ctx.font = "bold 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Lokasi Akad & Resepsi", 360, 1515);
+        ctx.fillStyle = "#132a21";
+        ctx.font = "bold 21px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("Komplek Pondok Pesantren Roudlatul Mubtadiin", 360, 1552);
+        ctx.fillStyle = "#4e6359";
+        ctx.font = "19px 'Plus Jakarta Sans', sans-serif";
+        drawWrappedLines(
+          ctx,
+          "Kp. Cinagara RT 01 RW 05, Ds. Cinagara, Kec. Malangbong, Kab. Garut",
+          360,
+          1586,
+          490,
+          26
+        );
+
+        ctx.fillStyle = "#b68938";
+        ctx.font = "bold 28px 'Amiri', Georgia, serif";
+        ctx.fillText("وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ", 360, 1705);
+
+        ctx.restore();
+
+        const pct = Math.round(p * 100);
+        btnRecordVideoText.textContent = `Merekam Video (${pct}%)...`;
+
+        if (elapsed < durationMs) {
+          requestAnimationFrame(renderScene);
+        } else {
+          mediaRecorder.stop();
+        }
+      }
+
+      return new Promise((resolve) => {
+        mediaRecorder.onstop = () => {
+          clearInterval(melodyInterval);
+          if (audioContext && audioContext.state !== "closed") {
+            audioContext.close().catch(() => {});
+          }
+          window.scrollTo(0, 0);
+          const isMp4 = mediaRecorder.mimeType.includes("mp4");
+          const ext = isMp4 ? "mp4" : "webm";
+          const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "video/webm" });
+          resolve({ blob, ext });
+        };
+        mediaRecorder.start();
+        requestAnimationFrame(renderScene);
+      });
+    }
+
+    btnRecordVideo.addEventListener("click", async () => {
+      btnRecordVideo.disabled = true;
+      btnRecordVideoText.textContent = "Memulai Perekaman...";
+      videoRecordStatus.classList.remove("d-none");
+      videoRecordStatus.textContent = "Sedang merekam animasi undangan ke video, mohon tunggu sekitar 12 detik...";
+
+      const cleanGuest = guestNameText.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "");
+      const fileBase = cleanGuest && cleanGuest !== "Tamu-Undangan"
+        ? `Video-Undangan-Ulum-Sibad-${cleanGuest}`
+        : "Video-Undangan-Walimatul-Ursy-Ulum-Sibad";
+
+      try {
+        const { blob, ext } = await convertWebInvitationToVideo();
+        const dlUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = dlUrl;
+        link.download = `${fileBase}.${ext}`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 10000);
+        videoRecordStatus.textContent = `Selesai! File video (.${ext.toUpperCase()}) sudah otomatis terunduh.`;
+      } catch (_) {
+        videoRecordStatus.textContent = "Perangkat/browser belum mendukung perekaman video otomatis.";
+      } finally {
+        btnRecordVideo.disabled = false;
+        btnRecordVideoText.textContent = "Jadikan Undangan Video";
+      }
     });
   </script>
 </body>
